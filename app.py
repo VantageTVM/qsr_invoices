@@ -294,7 +294,7 @@ def build_csv_row(
         "ItemDescription":       description,
         "ItemQuantity":          None if store_count is None else store_count,
         "ItemRate":              _cell(item["item_rate"]),
-        "*ItemAmount":           _cell(item["item_amount"]),
+        "*ItemAmount":           None if store_count is None else item["item_rate"] * store_count,
         "*ItemTaxCode":          _cell(item["item_tax_code"]),
         "ItemTaxAmount":         "",
         "Currency":              _cell(item["currency"]),
